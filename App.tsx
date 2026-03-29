@@ -523,8 +523,8 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-background min-h-screen bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 flex flex-col items-center justify-center px-4 py-6 md:py-8 selection:bg-teal-500/50 selection:text-white transition-colors duration-300">
-      <main className="w-full flex-grow flex items-center justify-center">
+    <div className="app-background min-h-screen bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 flex flex-col items-center justify-start px-4 py-4 md:py-6 selection:bg-teal-500/50 selection:text-white transition-colors duration-300">
+      <main className="w-full flex-grow flex items-start justify-center">
         <div key={quizState} className="animate-page-enter w-full">
           {renderQuizContent()}
         </div>

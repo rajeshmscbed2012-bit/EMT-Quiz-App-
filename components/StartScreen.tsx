@@ -138,7 +138,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
   const isStartDisabled = selectedTopics.length === 0 || !questionType || !difficulty || isLoading;
 
   return (
-    <div className="bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl shadow-2xl max-w-6xl w-full transition-all duration-500 p-6 md:p-10 stagger-children border border-white/70 dark:border-white/10">
+    <div className="bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl shadow-2xl max-w-6xl w-full transition-all duration-500 p-6 md:p-10 stagger-children border border-white/70 dark:border-white/10">
       {resumableQuiz && (
         <div className="mb-8 p-4 bg-blue-100 dark:bg-blue-900/50 border border-blue-300 dark:border-blue-700 rounded-lg text-center animate-fadeIn">
           <h2 className="text-xl font-bold text-blue-800 dark:text-blue-200">Welcome Back!</h2>
@@ -214,7 +214,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
               </div>
               <div className="max-h-96 overflow-y-auto bg-white/70 dark:bg-slate-900/60 rounded-xl border border-gray-200/80 dark:border-gray-700/80 shadow-inner">
                 <table className="w-full text-left">
-                  <thead className="sticky top-0 bg-gray-100/95 dark:bg-slate-800/95 z-10 backdrop-blur">
+                  <thead className="sticky top-0 bg-gray-100/90 dark:bg-slate-800/90 z-10 backdrop-blur">
                     <tr>
                       <th className="px-4 py-2 w-12 text-center">
                         <input
