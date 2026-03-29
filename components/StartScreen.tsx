@@ -138,7 +138,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
   const isStartDisabled = selectedTopics.length === 0 || !questionType || !difficulty || isLoading;
 
   return (
-    <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl max-w-5xl w-full transition-all duration-500 p-8 stagger-children border border-black/5 dark:border-white/5">
+    <div className="bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl shadow-2xl max-w-6xl w-full transition-all duration-500 p-6 md:p-10 stagger-children border border-white/70 dark:border-white/10">
       {resumableQuiz && (
         <div className="mb-8 p-4 bg-blue-100 dark:bg-blue-900/50 border border-blue-300 dark:border-blue-700 rounded-lg text-center animate-fadeIn">
           <h2 className="text-xl font-bold text-blue-800 dark:text-blue-200">Welcome Back!</h2>
@@ -163,11 +163,11 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
       )}
 
       <div className="text-center">
-        <LogoIcon className="w-24 h-24 mx-auto mb-4 text-teal-400" style={{ animationDelay: '100ms' }} />
-        <h1 className="text-4xl md:text-5xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-green-600" style={{ animationDelay: '200ms' }}>
+        <LogoIcon className="w-20 h-20 md:w-24 md:h-24 mx-auto mb-4 text-teal-400" style={{ animationDelay: '100ms' }} />
+        <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-3 text-transparent bg-clip-text bg-gradient-to-r from-teal-500 via-cyan-500 to-emerald-500" style={{ animationDelay: '200ms' }}>
           EMT Quiz Platform
         </h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto" style={{ animationDelay: '300ms' }}>
+        <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-xl mx-auto" style={{ animationDelay: '300ms' }}>
           Sharpen your skills with AI-generated questions based on official EMT training materials.
         </p>
       </div>
@@ -179,9 +179,9 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
             {/* Left Column: Topics */}
-            <div className="lg:col-span-3" style={{ animationDelay: '400ms' }}>
+            <div className="xl:col-span-3" style={{ animationDelay: '400ms' }}>
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200">Topic Selection</h2>
                 <input
@@ -212,9 +212,9 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
                   aria-label="Search for topics"
                 />
               </div>
-              <div className="max-h-96 overflow-y-auto bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-700">
+              <div className="max-h-96 overflow-y-auto bg-white/70 dark:bg-slate-900/60 rounded-xl border border-gray-200/80 dark:border-gray-700/80 shadow-inner">
                 <table className="w-full text-left">
-                  <thead className="sticky top-0 bg-gray-100 dark:bg-gray-700 z-10">
+                  <thead className="sticky top-0 bg-gray-100/95 dark:bg-slate-800/95 z-10 backdrop-blur">
                     <tr>
                       <th className="px-4 py-2 w-12 text-center">
                         <input
@@ -234,7 +234,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
                       filteredKnowledgeBase.map(kb => {
                         const isSelected = selectedTopics.includes(kb.topic);
                         return (
-                          <tr key={kb.topic} onClick={() => handleTopicToggle(kb.topic)} className={`border-t border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors duration-150 cursor-pointer ${isSelected ? 'bg-teal-500/10 dark:bg-teal-500/20' : ''}`} aria-selected={isSelected}>
+                          <tr key={kb.topic} onClick={() => handleTopicToggle(kb.topic)} className={`border-t border-gray-200/80 dark:border-gray-700/80 hover:bg-gray-100/80 dark:hover:bg-slate-700/40 transition-colors duration-150 cursor-pointer ${isSelected ? 'bg-teal-500/10 dark:bg-teal-500/20' : ''}`} aria-selected={isSelected}>
                             <td className="px-4 py-3 text-center">
                               <input type="checkbox" checked={isSelected} onChange={() => handleTopicToggle(kb.topic)} onClick={(e) => e.stopPropagation()} className="w-4 h-4 text-teal-600 bg-gray-200 dark:bg-gray-700 border-gray-300 dark:border-gray-500 rounded focus:ring-teal-500" aria-label={`Select topic ${kb.topic}`} />
                             </td>
@@ -263,7 +263,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
             </div>
 
             {/* Right Column: Settings */}
-            <div className="lg:col-span-2 space-y-6" style={{ animationDelay: '500ms' }}>
+            <div className="xl:col-span-2 space-y-6" style={{ animationDelay: '500ms' }}>
               <div>
                 <h2 className="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">Quiz Mode</h2>
                 <div className="space-y-3">
@@ -286,7 +286,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
 
               <div>
                 <h2 className="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">Quiz Settings</h2>
-                <div className="p-4 bg-gray-100 dark:bg-gray-900/50 rounded-lg">
+                <div className="p-4 bg-white/70 dark:bg-slate-900/60 rounded-xl border border-gray-200/80 dark:border-gray-700/70 shadow-sm">
                   <div className="mb-4">
                     <h3 className="font-semibold mb-2 text-gray-700 dark:text-gray-300">Number of Questions</h3>
                     <div className="flex justify-center flex-wrap gap-2">
@@ -310,7 +310,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, isLoading, error, kn
           </div>
           
           <div className="w-full mt-8 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row-reverse items-center gap-4" style={{ animationDelay: '600ms' }}>
-            <button onClick={handleStart} disabled={isStartDisabled} className="w-full sm:w-auto px-10 py-4 bg-teal-600 text-white font-bold rounded-lg shadow-lg hover:bg-teal-700 transform hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Start the quiz with selected options">
+            <button onClick={handleStart} disabled={isStartDisabled} className="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-teal-600/30 hover:from-teal-700 hover:to-emerald-700 transform hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out disabled:bg-gray-400 disabled:from-gray-400 disabled:to-gray-400 dark:disabled:bg-gray-600 dark:disabled:from-gray-600 dark:disabled:to-gray-600 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Start the quiz with selected options">
               Start Quiz
             </button>
             <button onClick={onViewHistory} className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-200 dark:bg-gray-700 text-teal-600 dark:text-teal-300 font-semibold rounded-lg shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 transform hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out">
